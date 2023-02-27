@@ -11,6 +11,8 @@ Several questions were asked, namely:
 * What can we do with the pipeline failing? A: It seems to be due to the project being forked, and then not having access to certain keys. Ask on Wednesday.
 * Does the project need a video recommender? A: For now we can make a basic video recommender, for a 50/50 coin toss. Possibly later we can extend this since then the yield predictions become more accurate.
 * What is meant by the 20 torrents? A: Bittorrent swarms, so files
+
+
 The next sprint goal was also set in the [tag](https://github.com/Tribler/tribler/issues/7294).
 
 At 11:45 the team had another meeting. During this meeting the team agreed to more clearly do a division of tasks, as well as set deadlines. Other basic rules that were agreed to were:
