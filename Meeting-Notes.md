@@ -1,8 +1,8 @@
 On this page, meeting notes will be kept.
 
 # Meeting Notes
-
-## Monday (27-02)
+## Sprint 2 (27-02/05-03)
+### Monday (27-02)
 First the team met at 10:45 to give updates about the project. Jitsi was giving some technical issues, making it harder for some team members to join. In the meeting it was discussed that the pipeline was still failing, and that we should ask Pouwelse about what could be causing this. It doesn't seem to be connected to the code, but more likely a problem that was caused by forking the project. Issue [peer discovery on IPv8](https://github.com/ChrisSBras/trustchain-superapp/issues/2) was merged. Issues [20 small swarms](https://github.com/ChrisSBras/trustchain-superapp/issues/1), and [token transactions](https://github.com/ChrisSBras/trustchain-superapp/issues/3) remain open. 
 
 At 11:00 the team had a meeting with Pouwelse. During the meeting Floor was tasked to write an update in the projects' [tag](https://github.com/Tribler/tribler/issues/7294), which we should now write an update in every week. 
@@ -18,6 +18,7 @@ The next sprint goal was also set in the [tag](https://github.com/Tribler/trible
 At 11:45 the team had another meeting. During this meeting the team agreed to more clearly do a division of tasks, as well as set deadlines. Other basic rules that were agreed to were:
 1. Everyone needs to clearly document in their issues what progress was made so there is no more duplicated efforts. Also so that the team can see what it is you are working on.
 2. The team also agreed to document meeting notes on the GitHub wiki page.
+
 The sprint goal was also divided into 5 issues:
 * [#1](https://github.com/ChrisSBras/trustchain-superapp/issues/1): 20 Small Swarms - Assigned to: Chelsea 
 * [#3](https://github.com/ChrisSBras/trustchain-superapp/issues/3): Token Transactions - Assigned to: Alex 
