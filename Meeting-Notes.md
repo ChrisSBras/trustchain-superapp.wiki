@@ -10,7 +10,7 @@ Several questions were asked, namely:
 * What token are we supposed to use for token transactions? A: A basic token skeleton can be used by looking at other projects and possibly duplicating code from there. The token should be based on TrustChain ([trustchain docs](https://github.com/Tribler/kotlin-ipv8/blob/master/doc/TrustChainCommunity.md)). 
 * What can we do with the pipeline failing? A: It seems to be due to the project being forked, and then not having access to certain keys. Ask on Wednesday.
 * Does the project need a video recommender? A: For now we can make a basic video recommender, for a 50/50 coin toss. Possibly later we can extend this since then the yield predictions become more accurate.
-* What is meant by the 20 torrents? A: Bittorrent swarms, so files
+* What is meant by the 20 torrents? A: Bittorrent swarms, so files (updated in original issue)
 
 
 The next sprint goal was also set in the [tag](https://github.com/Tribler/tribler/issues/7294).
