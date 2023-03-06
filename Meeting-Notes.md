@@ -27,3 +27,37 @@ The sprint goal was also divided into 5 issues:
 * [#7](https://github.com/ChrisSBras/trustchain-superapp/issues/7): Coin Toss Recommendor - Assigned to: Juno
 
 Furthermore, the team decided to do a weekly stand-up meeting every Wednesday during the break of the Blockchain Engineering lecture, to have a weekly meeting where everyone can work together on campus on every Wednesday from 15:30-17:30, except for this week for which it is on Friday 15:30-17:30.
+
+### Wednesday (01-03)
+During the stand-up, everyone sent an update message on whatsapp:
+* Chris: I start working on the dummy nodes today. Will make a simple docker setup that runs a few python nodes that advertise themselves in the ipv8 community. I have 1 small question, is there already a format for the content discovery messages? Would be nice if the dummy nodes also send that I think
+* Juno: I haven't done much (as planned), as I was busy with other courses / have time later this week. I'm sitting in the lecture currently and will ask about the pipeline issues during the break though. A: They were already aware of the issue, GitHub secrets are not available through forks of a repo so it can't find the keystore to sign the APK with, they told me we can expect a fix for it soon  probably today
+* Alex: I looked into how other projects implement transactions and wallets and found some example in the code. However i m a bit confused regarding when to create a wallet for a peer. Cuz if I create it when a peer connects to a community then their balance will reset every time. So basically I guess I need to identify which peers dont already have a wallet and make one for them.
+* Chelsea: Update on my side, I tried writing a script that creates torrent files from normal video files! Will finish that and look into uploading/downloading later.
+* Floor: The idea was to use the walkTo function in Community, however when using this function peers that are not on the DeToksCommunity overlay are also contacted. Since our project should be limited to our community, it is best to use more specialised functions. For this, I started looking into the FOCCommunity, where they have an informAboutTorrent function. The exchange for now will mostly depend on the name of the torrent itself. The FOCCommunity uses a magnetLink and hash, but I think for the basic version we want to make a referral to just the name of the torrent file is enough for content discovery. Next, I will be looking into their gossiper code in the FOCCommunity to have full content discovery.
+
+
+### Friday (03-03)
+This was mainly a work meeting. Juno and Chris discussed a bit on the recommender:
+The depth/direction of the recommender is unclear. How do we obtain certain properties (e.g. "the video is about cats") from a video when they upload it without explicitly asking for this from the user. Or, do we want to build a recommendation system based on the taste buddy concept where users are grouped in virtual communities based on their interests?
+Also, it's hard to find the properties or signs that a video might go viral. Say, a two new videos are uploaded and they get the tags "cat" and "wall" respectively. Now, another user might see these two videos, and will somehow have to decide which of the tags might be better to invest in.
+Alternatively, maybe we can make some social distance metric between users and see whether this video might be popular in its local clique of people with similar interests.
+
+## Sprint 2 (06-03/13-03)
+### Monday (06-03)
+Updates were discussed:
+Sprint 2 issues:
+* [#1](https://github.com/ChrisSBras/trustchain-superapp/issues/1): 20 Small Swarms - Assigned to: Chelsea. Update: Tried implementing a simpler version of the download function from TorrentEngine in trustchain.musicdao in trustchain.detoks. Right now, I have a problem with `sessionManager.fetchMagnet(magnet, 10)`, since it always returns null, so the program cannot continue.
+* [#3](https://github.com/ChrisSBras/trustchain-superapp/issues/3): Token Transactions - Assigned to: Alex. Update: Implemented a basic wallet and transaction over ipv8. For now to test it I call the sendToken function inside the walkTo function and peers trade one coin between each other. [Code](https://github.com/Tribler/trustchain-superapp/commit/ca46a7dc4f944df6029aa6d7de0c8d86a9c9eceb)
+* [#5](https://github.com/ChrisSBras/trustchain-superapp/issues/5): Basic Content Discovery - Assigned to: Floor. Update: A small gossiper was implemented for the exchange of torrents. The branch still needs to be tested with peers having different torrents to ensure the torrent downloading is working. So, currently waiting on [#1](https://github.com/ChrisSBras/trustchain-superapp/issues/1). The gossiper attempts to send all the known magnet links to a random peer on the network every 4 [seconds.] [Commit](https://github.com/Tribler/trustchain-superapp/commit/1390ad59946a490ce544b09e5390349b5a5050aa)
+* [#6](https://github.com/ChrisSBras/trustchain-superapp/issues/6): Simulate a Community - Assigned to: Chris. Update: For the dummy peers a python implementation was made. These will be used to quickly set up a larger network for testing purposes without having to run the app on multiple emulators/devices. The dummy peers do discover the app running in the emulator at the moment, but for some reason the app does not discover the dummy nodes. [Code](https://github.com/ChrisSBras/trustchain-superapp/blob/dummy_nodes/util/communitysim.py)
+* [#7](https://github.com/ChrisSBras/trustchain-superapp/issues/7): Coin Toss Recommendor - Assigned to: Juno. Update: I set-up a very basic skeleton for the recommender and did a small write-up with ideas in my issue.
+
+Next sprint goals were addressed by Pouwelse:
+* Floor: good start! Try making to more functional and work with 20 test swarm. Real content discovery. For test purposes: [256 live Creative Commons audio swarms](https://github.com/brian2509/pandacd-scrape/blob/master/export/220408/assets/output.csv).
+* Chris: meaningful goal of getting 3 emulated IPv8 peers going inside a single community. Try 100 peers in a local community with hard-coded port to discover eachother.
+* Juno: indeed, not video analysis, but classical collaborative filtering. Feel free to ignore privacy for now and share raw ClickLogs in your approach. You can integrate content discovery and content recommendation. One gossip message: magnet link, swipe time (1 second, watched 5 times), signature (collect in bulk to support offline peers). Generate 100 fake test profile?
+* Alex: try to do a Pull Request of most basic gossip IPv8 community, basic wallet, and 1 single transaction for every new peers you meet. ?
+* Chelsea: please make a progress bar for the download swarms. With DHT bootstrapped, number of discovered peers, got .torrent, first MByte, PEX peers, etc. Please find big test swarms. Goal: user feels the phone is working very hard.
+Next meeting is on Wednesday 08-03, in the morning for the daily stand-up, and in the afternoon for a work meeting.
+
