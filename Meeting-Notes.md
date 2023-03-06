@@ -36,14 +36,13 @@ During the stand-up, everyone sent an update message on whatsapp:
 * Chelsea: Update on my side, I tried writing a script that creates torrent files from normal video files! Will finish that and look into uploading/downloading later.
 * Floor: The idea was to use the walkTo function in Community, however when using this function peers that are not on the DeToksCommunity overlay are also contacted. Since our project should be limited to our community, it is best to use more specialised functions. For this, I started looking into the FOCCommunity, where they have an informAboutTorrent function. The exchange for now will mostly depend on the name of the torrent itself. The FOCCommunity uses a magnetLink and hash, but I think for the basic version we want to make a referral to just the name of the torrent file is enough for content discovery. Next, I will be looking into their gossiper code in the FOCCommunity to have full content discovery.
 
-
 ### Friday (03-03)
 This was mainly a work meeting. Juno and Chris discussed a bit on the recommender:
 The depth/direction of the recommender is unclear. How do we obtain certain properties (e.g. "the video is about cats") from a video when they upload it without explicitly asking for this from the user. Or, do we want to build a recommendation system based on the taste buddy concept where users are grouped in virtual communities based on their interests?
 Also, it's hard to find the properties or signs that a video might go viral. Say, a two new videos are uploaded and they get the tags "cat" and "wall" respectively. Now, another user might see these two videos, and will somehow have to decide which of the tags might be better to invest in.
 Alternatively, maybe we can make some social distance metric between users and see whether this video might be popular in its local clique of people with similar interests.
 
-## Sprint 2 (06-03/13-03)
+## Sprint 3 (06-03/13-03)
 ### Monday (06-03)
 Updates were discussed:
 Sprint 2 issues:
