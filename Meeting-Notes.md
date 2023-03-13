@@ -60,3 +60,38 @@ Next sprint goals were addressed by Pouwelse:
 * Chelsea: please make a progress bar for the download swarms. With DHT bootstrapped, number of discovered peers, got .torrent, first MByte, PEX peers, etc. Please find big test swarms. Goal: user feels the phone is working very hard.
 Next meeting is on Wednesday 08-03, in the morning for the daily stand-up, and in the afternoon for a work meeting.
 
+Wednesday (08-03):
+Everyone worked on their individual issues. Some updates:
+Wednesday working session update:
+* [#1](https://github.com/ChrisSBras/trustchain-superapp/issues/1): 20 small swarms, assigned to Chelsea, now reassigned to Floor. 20 videos have been retrieved, and converted into torrent files. Also a python script was created to enable this conversion ([code](https://github.com/Tribler/trustchain-superapp/commit/bd8f42daf66ff7b5e1075b031b4e36c167375ff4)). The torrent files work in bittorrent, but will not run in the superapp. This might be a problem in the python script, or amount of seeders, since the python script makes it that there would only be 1 seeder. Since Chelsea has to still work on the loading bar in the app as well, Floor will continue with this issue of retrieving more torrent files and making sure they run in the superapp as well.
+* [#3](https://github.com/ChrisSBras/trustchain-superapp/issues/3) Token Transaction, assigned to: Alex. Regarding the wallet, I am working to separate the code a bit and I still have to check if it works with the gossip community.
+* [#5](https://github.com/ChrisSBras/trustchain-superapp/issues/5): Basic Content Discovery, assigned to: Floor. A [pull request](https://github.com/ChrisSBras/trustchain-superapp/pull/8) has been opened to merge the gossiper. It sends one random magnet link every 4 seconds to a random peer. The receiving peer downloads and can view the video in the app after receiving the gossip. Waiting on an email from Pouwelse to see if any more functionality is expected.
+* [#6](https://github.com/ChrisSBras/trustchain-superapp/issues/6) Simulate a community, assigned to: Chris. The dummy nodes seem to work with real phones, still not with emulator for some reason. Also, when running the dummy nodes in another community the peers are discovered. So, the issue might be specific for our community only. Looking into this.
+* [#7](https://github.com/ChrisSBras/trustchain-superapp/issues/7) Coin Toss Recommender, assigned to: Juno. Discussed with Pouwelse to structure the recommendation profile as a list of magnet links with some parameters stuck to it (watching time, engagement(?), freshness(?)) and to see whether we can get anything to work which is better than coin toss. The input to the recommender should thus not be a list of magnet links but a list of profiles and a basic class for the profile should be added.
+* [#9](https://github.com/ChrisSBras/trustchain-superapp/issues/9) Progress bar for download swarms, assigned to: Chelsea. Starting to work on that from tomorrow.
+
+## Sprint 4 (13-03/20-03)
+### Monday (13-03)
+The team posted updates before the meeting with Pouwelse:
+Update:
+*  Floor: At the start of the week I finalised the gossiper by having it send only one magnet link at a time, and fixing a downloading issue. The gossiper was then [merged](https://github.com/ChrisSBras/trustchain-superapp/pull/8) closing issue [#5](https://github.com/ChrisSBras/trustchain-superapp/issues/5) of Basic Content Discovery. Then halfway into the week I was assigned to issue [#1](https://github.com/ChrisSBras/trustchain-superapp/issues/1) where I discovered that the downloading didn't work because when we change the default torrent file it only contains one video, and it needs to contain at least 2 ([code](https://github.com/ChrisSBras/trustchain-superapp/blob/master/detoks/src/main/java/nl/tudelft/trustchain/detoks/TorrentManager.kt#L119)). It would be better if multiple torrent files can be pulled from raw without hardcoding. This is what I am currently trying to achieve by reflection, but this is not working yet. Finally I am also assigned to [#12](https://github.com/ChrisSBras/trustchain-superapp/issues/12) the extended gossiper. Here I will work with Juno to add useful metrics for the recommender to the gossiper.
+* Chris: I added a [PR](https://github.com/ChrisSBras/trustchain-superapp/pull/10) for the dummy nodes (issue [#6](https://github.com/ChrisSBras/trustchain-superapp/issues/6)). They now seem to work and will send a random torrent magnet link to their peers every x seconds. You can easily specify from the commandline how many nodes you want to spawn.
+* Alex: I made a [PR](https://github.com/ChrisSBras/trustchain-superapp/pull/11) for the wallets (issue [#3](https://github.com/ChrisSBras/trustchain-superapp/issues/3)). I wanted to make a pr for the bigger branch however the pipeline failed so I was a a bit unsure if I should do it or not, I ll ask today.
+* Chelsea: I implemented a really basic progress bar for downloading swarms, but it's only using dummy data for now, so not committed code (issue [#9](https://github.com/ChrisSBras/trustchain-superapp/issues/9)).
+* Juno: I implemented profiles/time tracking for how long a video has been watched for but it isnt free of bugs so I will wait with making a pr (issue [#7](https://github.com/ChrisSBras/trustchain-superapp/issues/7)).
+
+During the meeting with Pouwelse next steps were discussed:
+* Still in progress: receive 1 or any amount of magnet links via gossip; then download some
+  * add any torrent to the potential videos
+  * select some videos for downloading
+  * inspect download progress and adjust if swarms are stuck, dead or finished.
+  * Static list of 20-ish hard-coded torrent in order to bootstrap quickly
+* Juno time tracking in progress. Usual bugs, aiming for finishing in couple of days. Has some profiles. Towards a non-private ClickLog and local database with aggregate watching time. Then its getting ready for final step of investment yield.
+* Basic protocol design suggestion: continous gossip within IPv8 of ClickLog. You meet a new Ipv8 peer, push them a few random signed ClickLog entries. Maximum UDP packet payload: 1500 Byte, minus headers.
+* Chris: 1 IPv8 community, cmdline version. No needs for full-blown Android emulator. work, can see real phone.
+* Chelsea: in progress. Dive deep into Libtorrent stats and debug please. Events versus polling. Note, MusicDAO has displaying of DHT debug info and 2 second refresh.
+* Alex: sqlite checkout and trustchain. Ready for profit!
+
+After the meeting concluded the team agreed to review the open PR's, leave a comment when reviewed. The last to review will merge the PR if approved by all. Floor noted that most of the torrent downloading in the list was already functional, so a new PR will be opened soon to complete this task.  Furthermore, Floor and Chris will discuss with Juno on Wednesday what task they can work on for the recommender, gossiping, for the dummy notes or other. 
+
+The daily stand-up will be during the working session on Wedneday instead of during the lecture.
