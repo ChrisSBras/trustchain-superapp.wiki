@@ -60,7 +60,7 @@ Next sprint goals were addressed by Pouwelse:
 * Chelsea: please make a progress bar for the download swarms. With DHT bootstrapped, number of discovered peers, got .torrent, first MByte, PEX peers, etc. Please find big test swarms. Goal: user feels the phone is working very hard.
 Next meeting is on Wednesday 08-03, in the morning for the daily stand-up, and in the afternoon for a work meeting.
 
-Wednesday (08-03):
+### Wednesday (08-03):
 Everyone worked on their individual issues. Some updates:
 Wednesday working session update:
 * [#1](https://github.com/ChrisSBras/trustchain-superapp/issues/1): 20 small swarms, assigned to Chelsea, now reassigned to Floor. 20 videos have been retrieved, and converted into torrent files. Also a python script was created to enable this conversion ([code](https://github.com/Tribler/trustchain-superapp/commit/bd8f42daf66ff7b5e1075b031b4e36c167375ff4)). The torrent files work in bittorrent, but will not run in the superapp. This might be a problem in the python script, or amount of seeders, since the python script makes it that there would only be 1 seeder. Since Chelsea has to still work on the loading bar in the app as well, Floor will continue with this issue of retrieving more torrent files and making sure they run in the superapp as well.
