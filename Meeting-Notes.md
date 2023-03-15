@@ -95,3 +95,24 @@ During the meeting with Pouwelse next steps were discussed:
 After the meeting concluded the team agreed to review the open PR's, leave a comment when reviewed. The last to review will merge the PR if approved by all. Floor noted that most of the torrent downloading in the list was already functional, so a new PR will be opened soon to complete this task.  Furthermore, Floor and Chris will discuss with Juno on Wednesday what task they can work on for the recommender, gossiping, for the dummy notes or other. 
 
 The daily stand-up will be during the working session on Wedneday instead of during the lecture.
+
+### Wednesday (15-03)
+Juno and Floor discussed the concept of the recommender, and how it corresponds to the yield prediction. Recommender and yield prediction will have a lot in common, however it is viewed from a different perspective. The recommender views it from the peer's perspective, considering the videos that it hasn't watched and which it would likely want to watch. Whilst the yield prediction views it more network-wide (as far as the peer has a view on this), where the taste of the peer isn't as important as much as just what is popular in the network as a whole, including watched and unwatched videos. Still it is better to keep the recommender and yield prediction modular, so it will be easier for groups in the future to add to it as well.
+This discussion resulted in a list of next steps for the recommender and yield prediction:
+* Sharing profile entries between peers (gossiping)
+* Implement an algorithm for sorting the list of profiles based on yield prediction
+* Create some kind of framework for keeping track of watched/unwatched videos
+* On the long term we should think about what fields we can add to the profiles (e.g. engagement, followers of person posting), how we can detect when to stop investing in a video and how to add some randomness to the video selection (probability-based selection of unwatched videos).
+* How to seed a video.
+* How to possibly use the recommender for yield predictions.
+
+Furthermore, Floor tried to run the dummy nodes for the open PR. For this specifically libsodium was a dependency that is not as easy to download on Windows. Since Chris also does not want to do this on his desktop at home he decided to make a docker container for the dummy nodes to make it easier to run (issue [#18](https://github.com/ChrisSBras/trustchain-superapp/issues/18).
+
+Update on the issues:
+* Floor: Concluded that it is best to share the 20 torrents through the dummy nodes, since these dynamically select a couple torrents to boot with. This is better for testing purposes than hardcoding all 20 torrents in the superapp. This has been added in the [dummy node merge](https://github.com/ChrisSBras/trustchain-superapp/pull/10). This closes issue [#1](https://github.com/ChrisSBras/trustchain-superapp/issues/1). Now going to work on extended gossiper that shares if a video was watched, how long it was watched, and processes this into the profiles in the recommender (issue [#12](https://github.com/ChrisSBras/trustchain-superapp/issues/12)).
+* Juno: basic recommender is ready and pull request was opened. Further going to work on building a basic framework for the recommender by separating watched/unwatched videos and implementing an algorithm to sort unwatched videos for recommender (issue [#14](https://github.com/ChrisSBras/trustchain-superapp/issues/14)).
+* Chris: Change dummy nodes to run in docker container to make it easier to run (issue [#18](https://github.com/ChrisSBras/trustchain-superapp/issues/18)). Extending the dummy nodes with the recommender functionality (issue [#15](https://github.com/ChrisSBras/trustchain-superapp/issues/15)). Also, updating with the extended gossiper once that is uploaded next sprint [#16](https://github.com/ChrisSBras/trustchain-superapp/issues/16). 
+* Alex: Working on moving from ipv8 community to Trustchain Community to be able to store transactions in SQLite database (issue [#17](https://github.com/ChrisSBras/trustchain-superapp/issues/17)).
+* Chelsea: moving the progress bar from MainActivity to DeToksCommunity. Specifically linking it to the discovered peers (issue [#9](https://github.com/ChrisSBras/trustchain-superapp/issues/9)).
+
+The team agreed to look at the open PR's by Thursday night, so that these can be merged. The next meeting is next Monday (20/03). The team will stay in contact over whatsapp.
